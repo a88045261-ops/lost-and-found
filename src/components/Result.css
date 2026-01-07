@@ -19,6 +19,18 @@
   box-shadow: 0 8px 20px rgba(0,0,0,0.08);
   transition: 0.3s;
 }
+.matched {
+  margin-top: 10px;
+  color: #16a34a;
+  font-weight: bold;
+}
+
+.not-matched {
+  margin-top: 10px;
+  color: #dc2626;
+  font-weight: bold;
+}
+
 
 .card:hover {
   transform: scale(1.02);

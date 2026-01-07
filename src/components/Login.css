@@ -4,9 +4,25 @@
   align-items: center;
   height: 85vh;
   background-color: rgb(162, 184, 167);
-  
-  
+ }
+ .login {
+  min-height: 100vh;
+  background-image: 
+    linear-gradient(rgba(93, 132, 172, 0.9), rgba(29, 29, 31, 0.9)),
+    url("../assets/img.webp");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px;
 }
+
 
 .login form {
   background: white;

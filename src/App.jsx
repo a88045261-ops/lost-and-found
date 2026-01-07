@@ -5,6 +5,9 @@ import Login from "./components/Login";
 import Dashboard from "./components/Dashboard";
 import LostForm from "./components/LostForm";
 import FoundForm from "./components/FoundForm";
+import Match from "./components/Match";
+import NotMatch from "./components/NotMatch";
+
 import Result from "./components/Result";
 
 function App() {
@@ -17,6 +20,8 @@ function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/lost" element={<LostForm />} />
         <Route path="/found" element={<FoundForm />} />
+        <Route path="/match" element={<Match />} />
+        <Route path="/notmatch" element={<NotMatch />} />
         <Route path="/result" element={<Result />} />
       </Routes>
     </BrowserRouter>

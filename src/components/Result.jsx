@@ -10,47 +10,41 @@ function Result() {
     setFoundItems(JSON.parse(localStorage.getItem("foundItems")) || []);
   }, []);
 
-  // MATCH FUNCTION
-  const checkMatch = (lostItem) => {
+  // 🔍 MATCH LOGIC (3 FIELDS)
+  const findMatch = (lost) => {
     return foundItems.find(
       (found) =>
-        found.item.toLowerCase() === lostItem.item.toLowerCase()
+        found.item?.toLowerCase() === lost.item?.toLowerCase() &&
+        found.location?.toLowerCase() === lost.location?.toLowerCase() &&
+        found.identitymark?.toLowerCase() ===
+          lost.identitymark?.toLowerCase()
     );
   };
 
   return (
     <div className="result">
-      <h2>Matching Results</h2>
+      <h2>Matching Result</h2>
 
-      {lostItems.length === 0 ? (
-        <p>No lost items submitted</p>
-      ) : (
-        lostItems.map((lost, index) => {
-          const match = checkMatch(lost);
+      {lostItems.map((lost, index) => {
+        const match = findMatch(lost);
 
-          return (
-            <div key={index} className="card">
-              <p><b>Item:</b> {lost.item}</p>
-              <p><b>Location:</b> {lost.location}</p>
-              <p><b>Identitymark:</b>{lost.Identitymark}</p>
-              <p><b>Date:</b> {lost.date}</p>
+        return (
+          <div key={index} className="card">
+            <p><b>Item:</b> {lost.item}</p>
+            <p><b>Location:</b> {lost.location}</p>
+            <p><b>Identity Mark:</b> {lost.identitymark}</p>
+            <p><b>Date:</b> {lost.date}</p>
 
-              {match ? (
-                <p className="matched">
-                  ✅ MATCH FOUND (Found at {match.location})
-                </p>
-              ) : (
-                <p className="not-matched">
-                  ❌ NOT MATCHED
-                </p>
-              )}
-            </div>
-          );
-        })
-      )}
+            {match ? (
+              <p className="matched">✅ MATCH FOUND</p>
+            ) : (
+              <p className="not-matched">❌ NOT MATCHED</p>
+            )}
+          </div>
+        );
+      })}
     </div>
   );
 }
 
 export default Result;
-

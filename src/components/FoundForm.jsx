@@ -12,7 +12,7 @@ function FoundForm() {
 
     const foundItems = JSON.parse(localStorage.getItem("foundItems")) || [];
 
-    foundItems.push({ item, location, date });
+    foundItems.push({ item, location, Identitymark, date });
 
     localStorage.setItem("foundItems", JSON.stringify(foundItems));
 
@@ -20,6 +20,7 @@ function FoundForm() {
 
     setItem("");
     setLocation("");
+    setIdentitymark("");
     setDate("");
   };
 
