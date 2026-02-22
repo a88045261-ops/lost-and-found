@@ -52,3 +52,22 @@
   color: #334155;
   line-height: 1.8;
 }
+
+.home {
+  min-height: 100vh;
+  background: linear-gradient(
+    -45deg,
+    #0bac26,
+    #3d0d2b,
+    #106574,
+    #87c522
+  );
+  background-size: 400% 400%;
+  animation: gradientMove 10s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}

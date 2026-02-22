@@ -16,8 +16,10 @@ function Result() {
       (found) =>
         found.item?.toLowerCase() === lost.item?.toLowerCase() &&
         found.location?.toLowerCase() === lost.location?.toLowerCase() &&
-        found.identitymark?.toLowerCase() ===
-          lost.identitymark?.toLowerCase()
+        found.colour?.toLowerCase() ===lost.colour?.toLowerCase()&&
+        found.brand?.toLowerCase() === lost.brand?.toLowerCase() &&
+        found.UniqueIdentity?.toLowerCase() === lost.UniqueIdentity?.toLowerCase() 
+        
     );
   };
 
@@ -32,8 +34,11 @@ function Result() {
           <div key={index} className="card">
             <p><b>Item:</b> {lost.item}</p>
             <p><b>Location:</b> {lost.location}</p>
-            <p><b>Identity Mark:</b> {lost.identitymark}</p>
+            <p><b>colour:</b> {lost.colour}</p>
+            <p><b>brand:</b> {lost.brand}</p>
+            <p><b>UniqueIdentity :</b> {lost.UniqueIdentity}</p>
             <p><b>Date:</b> {lost.date}</p>
+            
 
             {match ? (
               <p className="matched">✅ MATCH FOUND</p>
