@@ -5,7 +5,7 @@ function Match() {
 
   return (
     <div className="result">
-      <h2>✅ MATCH FOUND</h2>
+      <h2>MATCH FOUND</h2>
 
       <p><b>Lost Item:</b> {state.lost.item}</p>
       <p><b>Found Location:</b> {state.match.location}</p>
